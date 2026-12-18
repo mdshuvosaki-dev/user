@@ -584,7 +584,7 @@ window.FB_CONFIG={
 };
 </script>
 <script>
-var BRAND='Shohoj Job',NAME='Member',MIN_W=0.5,REF='https://t.me/TECH_BD_INCOME_BOT';
+var BRAND='Shohoj Job',NAME='Member',MIN_W=0.5,REF='https://t.me/bubblequest_bot';
 var S={v:3,chat:[],fr:{},frt:{},dm:{},seed:0,bal:0.05,ads:0,profit:0,refs:0,done:{},joined:{},bonus:'',wd:[],promo:[]};
 try{var o=JSON.parse(localStorage.getItem('sj'));if(o)S=Object.assign(S,o)}catch(e){}
 function save(){try{localStorage.setItem('sj',JSON.stringify(S))}catch(e){}}
@@ -892,7 +892,7 @@ function fbInit(){try{
   firebase.initializeApp(c);fa=firebase.auth();fdb=firebase.firestore();
   fa.onAuthStateChanged(function(u){
     if(!u){fa.signInAnonymously().catch(function(e){CONN="auth:"+e.code;paintConn();toast("Sign-in failed: "+e.code)});return}
-    if(FBM)return;ME.id=u.uid;FBM=1;CONN="ok";REF='https://t.me/TECH_BD_INCOME_BOT?start='+ME.id;fbStart();tgLink();paintConn();try{jgStart()}catch(e){}
+    if(FBM)return;ME.id=u.uid;FBM=1;CONN="ok";REF='https://t.me/bubblequest_bot?start='+ME.id;fbStart();tgLink();paintConn();try{jgStart()}catch(e){}
   })
 }catch(e){CONN="sdk";paintConn()}}
 function connBanner(){if(CONN==="ok")return"";return "<div class='card' style='background:#3a1f1f;border:1px solid #7a3a3a'><b style='color:#ffb4b4'>\u26a0\ufe0f Demo mode \u2014 not connected</b><p style='color:#ffd8d8;margin:8px 0 0;font-size:12px;line-height:1.6'>"+esc(connMsg())+"</p></div>"}
@@ -1027,7 +1027,7 @@ col("banners").onSnapshot(function(s){FBN=actv(lst(s)).sort(function(a,b){return
 col("ads").onSnapshot(function(s){FAD=actv(lst(s));FAD_OK=1;if(cur=="ads")draw()},fberr);
 col("settings").doc("ai").onSnapshot(function(d){var x=d&&d.data?d.data():null;window.AI_REMOTE=(x&&Array.isArray(x.providers))?x.providers:[]},function(){});
 col("tasks").onSnapshot(function(s){FT=actv(lst(s));if(["social","tg","visit"].indexOf(cur)>=0)draw()},fberr);
-col("settings").doc("app").onSnapshot(function(d){FS=d.data()||{};FS_OK=1;if(FBM&&ME.id)REF='https://t.me/'+(/^[A-Za-z0-9_]{4,40}$/.test(FS.botUsername||'')?FS.botUsername:'TECH_BD_INCOME_BOT')+'?start='+ME.id;KBX=String(FS.kb||'').split(/\n+/).map(function(x){return x.trim()}).filter(function(x){return x.length>8}).map(function(x){return{q:x,a:x}});if(+FS.minWithdraw>0)MIN_W=+FS.minWithdraw;if(+FS.adWait>0)CFG.adWait=+FS.adWait;if(+FS.adTarget>0)CFG.adTarget=+FS.adTarget;if(+FS.adHourly>0)CFG.adHourly=+FS.adHourly;if(FS.ref!=null&&+FS.ref>=0)CFG.ref=+FS.ref;if(FS.hours)CFG.hours=FS.hours;if(FS.news)CFG.news=FS.news;var tc=tgReset();if(cur=="wallet")keep();else if(["daily","chan","grp","vipvideo"].indexOf(cur)>=0||(tc&&["home","ads"].indexOf(cur)>=0))draw()},fberr);
+col("settings").doc("app").onSnapshot(function(d){FS=d.data()||{};FS_OK=1;if(FBM&&ME.id)REF='https://t.me/'+(/^[A-Za-z0-9_]{4,40}$/.test(FS.botUsername||'')?FS.botUsername:'bubblequest_bot')+'?start='+ME.id;KBX=String(FS.kb||'').split(/\n+/).map(function(x){return x.trim()}).filter(function(x){return x.length>8}).map(function(x){return{q:x,a:x}});if(+FS.minWithdraw>0)MIN_W=+FS.minWithdraw;if(+FS.adWait>0)CFG.adWait=+FS.adWait;if(+FS.adTarget>0)CFG.adTarget=+FS.adTarget;if(+FS.adHourly>0)CFG.adHourly=+FS.adHourly;if(FS.ref!=null&&+FS.ref>=0)CFG.ref=+FS.ref;if(FS.hours)CFG.hours=FS.hours;if(FS.news)CFG.news=FS.news;var tc=tgReset();if(cur=="wallet")keep();else if(["daily","chan","grp","vipvideo"].indexOf(cur)>=0||(tc&&["home","ads"].indexOf(cur)>=0))draw()},fberr);
 [["taskDone",function(a){FTD=a},["social","tg","visit"]],["adViews",function(a){FAV=a},["ads"]],["bonuses",function(a){FBO=a},["daily"]],["promoUse",function(a){FPU=a},[]],["gameWins",function(a){FGW=a},["game"]],["refBonuses",function(a){S.refs=a.length;FRB=a.map(function(x){return{reward:+x.amount||0,name:x.name||"Member",ts:x.ts}}).sort(function(p,q){return tms(q.ts)-tms(p.ts)})},["refer","home","team"]],["adjustments",function(a){FAJ=a.map(function(x){return{reward:+x.amount||0}})},[]]].forEach(function(c){col(c[0]).where("uid","==",ME.id).onSnapshot(function(s){c[1](lst(s));recalc();if(c[2].indexOf(cur)>=0)draw()},c[0]==="gameWins"?function(){}:fberr)})}function BNH(){if(!(FBM&&FBN.length))return BN3;var s=FBN.map(function(b,i){var u=safeUrl(b.img),th=/^(green|blue|amber|pink)$/.test(b.theme)?b.theme:"green";return "<button class='ban bz th-"+th+(u?" img":"")+"' onclick='bnl("+i+")'"+(u?" style=\"--bi:url('"+esc(encodeURI(u).replace(/'/g,"%27").replace(/\(/g,"%28").replace(/\)/g,"%29"))+"')\"":"")+"><b>"+esc(b.title||"")+"</b><span>"+esc(b.text||"")+"</span>"+(safeUrl(b.link)?"<em>Open</em>":"")+"</button>"}).join("");return "<div class='car'><div class='trk' id='trk'>"+s+"</div><div class='dots' id='dots'>"+FBN.map(function(x,i){return "<i"+(i?"":" class='on'")+"></i>"}).join("")+"</div></div>"}
 function bnl(i){var b=FBN[i];if(b)openU(b.link)}
 function runTimer(t,secs,done){if($("tmr"))return;var o=document.createElement("div");o.id="tmr";o.className="cl";o.style.zIndex=80;o.innerHTML="<h2>"+esc(t)+"</h2><p id='tc' style='font-size:52px;font-weight:800'>"+secs+"</p><p>Keep this screen open until the timer ends</p><div class='clc'><div class='cw'><button class='cbn end' id='tx' style='font-size:28px'>&times;</button><span>Cancel</span></div></div>";document.body.appendChild(o);var n=secs,iv=setInterval(function(){n--;var e=$("tc");if(e)e.textContent=n;if(n<=0){clearInterval(iv);o.remove();done()}},1000);o.querySelector("#tx").onclick=function(){clearInterval(iv);o.remove()}}
@@ -1407,7 +1407,7 @@ btnMark(k);e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
 gAd(function(){var b=el.isConnected?el:btnFind(k);if(b)b.click()},"btn_first")},true);
 
 var TL;
-function openBot(){var u="https://t.me/"+((FS&&FS.botUsername)||"TECH_BD_INCOME_BOT")+"?start=notify";try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openTelegramLink){Telegram.WebApp.openTelegramLink(u);return}}catch(e){}window.open(u,"_blank")}
+function openBot(){var u="https://t.me/"+((FS&&FS.botUsername)||"bubblequest_bot")+"?start=notify";try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openTelegramLink){Telegram.WebApp.openTelegramLink(u);return}}catch(e){}window.open(u,"_blank")}
 function NTF(){if(!FBM||TL===undefined)return"";if(TL&&TL.started)return"<p class='cnote'>🔔 Bot notifications are ON</p>";if(TL)return"<div class='card'><b>🔔 Turn on notifications</b><p style='color:var(--mute);margin:8px 0 12px;font-size:13px'>Press START in our bot to get withdraw updates in your Telegram inbox.</p><button class='btn' onclick='openBot()'>OPEN BOT &amp; PRESS START ➤</button></div>";return"<div class='note'>🔔 To get withdraw updates in Telegram, open this app from the bot's menu button inside Telegram.</div>"}
 function tgLink(){
   try{fdb.collection("tgLinks").doc(ME.id).onSnapshot(function(d){TL=d.exists?d.data():null;if(cur=="wallet"||cur=="profile")draw()},function(){TL=null})}catch(e){}
@@ -1768,7 +1768,7 @@ function vvToggleLike(vid){
   else if(cur==="vipvideo"){if(VV.tab==="liked")draw();else vvRenderCards()}
 }
 function vvCopyLink(id){
-  var bot=(FBM&&FS&&/^[A-Za-z0-9_]{4,40}$/.test(FS.botUsername||""))?FS.botUsername:"TECH_BD_INCOME_BOT";
+  var bot=(FBM&&FS&&/^[A-Za-z0-9_]{4,40}$/.test(FS.botUsername||""))?FS.botUsername:"bubblequest_bot";
   var link="https://t.me/"+bot+"?start=video_"+String(id).replace(/^-/,"");
   var ok=function(){toast("🔗 Link Copied!",1)};
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(ok,function(){toast("Copy failed")});return}}catch(e){}
