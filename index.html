@@ -1420,7 +1420,7 @@ if(S.gpend!=null)h+="<div class='card' style='text-align:center;margin-top:14px'
 return h+"<div class='card' style='text-align:center;margin-top:14px'><div style='font-size:46px'>\ud83d\udd2e</div><h2 style='margin:6px 0'>Level "+(lv+1)+"</h2><p style='color:var(--mute);margin:0 0 14px'>Pop all bubbles using "+L.s+" shots.</p><button class='btn' onclick='gStart()'"+dis+">"+(GM.busy?"LOADING...":"PLAY LEVEL "+(lv+1))+"</button>"+(used>=c.daily&&c.rew>0?"<p class='cnote'>Daily reward limit reached. You can still play for fun.</p>":"")+(c.adB||c.adA?"<p class='cnote'>An ad may show before and after each level.</p>":"")+"</div>"}
 V.game=function(){return"<button class='sm' style='width:auto;padding:9px 16px;margin-bottom:12px' onclick='go(\"home\")'>\u2190 Back</button>"+head("\ud83d\udd2e","Bubble Shooter","Pop bubbles and earn BDT")+"<div id='gw'>"+gHtml()+"</div>"};
 function gCard(){var c=gCfg();if(!c.on)return"";return"<button class='gcard' onclick='go(\"game\")'><i>\ud83d\udd2e</i><div><b>Play Game &amp; Earn</b><span>Bubble Shooter"+(c.rew>0?" \u00b7 earn "+BD(c.rew)+" per level":"")+"</span></div><em>\u203a</em></button>"}
-var _vh4=V.home;V.home=function(){var h=_vh4(),g=gCard()+payStrip();if(!g)return h;if(h.indexOf("<div class=\"tga\"></div>")>=0)return h.replace("<div class=\"tga\"></div>",g+"<div class=\"tga\"></div>");return h.replace("<div class=\"grid4\">",g+"<div class=\"grid4\">")};
+var _vh4=V.home;V.home=function(){var h=_vh4(),g=gCard();if(!g)return h;if(h.indexOf("<div class=\"tga\"></div>")>=0)return h.replace("<div class=\"tga\"></div>",g+"<div class=\"tga\"></div>");return h.replace("<div class=\"grid4\">",g+"<div class=\"grid4\">")};
 
 
 /* ===== Premium Leaderboard ===== */
