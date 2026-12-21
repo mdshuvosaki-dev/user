@@ -459,7 +459,16 @@ button:focus-visible,.menu-tile:focus-visible{outline:2px solid var(--gold);outl
 </div>
 
 <script>
-const firebaseConfig={apiKey:"AIzaSyAfC6-dxDp-5rYaztO-6bFwKk6vM6Rsnl4",authDomain:"test-1c505.firebaseapp.com",databaseURL:"https://test-1c505-default-rtdb.firebaseio.com",projectId:"test-1c505",storageBucket:"test-1c505.firebasestorage.app",messagingSenderId:"2046727226",appId:"1:2046727226:web:eb128e3b99751d6886d103",measurementId:"G-C4ZJ1KYHH1"};
+const firebaseConfig={
+  apiKey: "AIzaSyANnz9nk77x-QuJF0qg_tSswxzKS6C024Q",
+  authDomain: "golden-reword.firebaseapp.com",
+  databaseURL: "https://golden-reword-default-rtdb.firebaseio.com",
+  projectId: "golden-reword",
+  storageBucket: "golden-reword.firebasestorage.app",
+  messagingSenderId: "101947107820",
+  appId: "1:101947107820:web:dd937d2aa80eff2e1e78c9",
+  measurementId: "G-026Q64ZZYC"
+};
 firebase.initializeApp(firebaseConfig);
 const db=firebase.database(),$=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const tgApi=(tk,m,b)=>fetch(`https://api.telegram.org/bot${tk}/${m}`,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:undefined).then(r=>r.json());
