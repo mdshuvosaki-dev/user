@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 <meta name="theme-color" content="#eef4ff">
-<title>Bubble Shooter Quest</title>
+<title>Gem Match Quest</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -252,8 +252,8 @@ button:focus-visible,.menu-tile:focus-visible{outline:2px solid var(--gold);outl
       <div class="orbit-core"><i class="fas fa-gamepad"></i></div>
       <span class="orb-bub ob1"></span><span class="orb-bub ob2"></span><span class="orb-bub ob3"></span><span class="orb-bub ob4"></span>
     </div>
-    <h1 class="wel-title">Bubble Shooter Quest</h1>
-    <p class="wel-sub" id="wel-subtitle">Play exciting Bubble Shooter levels, collect stars, and earn rewards directly with your Telegram account.</p>
+    <h1 class="wel-title">Gem Match Quest</h1>
+    <p class="wel-sub" id="wel-subtitle">Play exciting Gem Match levels, collect stars, and earn rewards directly with your Telegram account.</p>
 
     <div class="u-card wel-user-card" id="wel-tg-profile-card">
       <div class="home-av-ring"><img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" id="wel-avatar" alt="Avatar"></div>
@@ -309,7 +309,7 @@ button:focus-visible,.menu-tile:focus-visible{outline:2px solid var(--gold);outl
       <span class="ico-box p-blue" style="width:44px;height:44px;border-radius:14px;font-size:18px;"><i class="fas fa-shield-halved"></i></span>
       <div>
         <h3 style="margin:0;font-size:18px;font-weight:900;color:#0f172a;">Privacy Policy &amp; Terms</h3>
-        <span style="font-size:11px;font-weight:700;color:var(--muted);">Bubble Shooter Quest • User Agreement</span>
+        <span style="font-size:11px;font-weight:700;color:var(--muted);">Gem Match Quest • User Agreement</span>
       </div>
     </div>
     <div class="bs-sec">
@@ -362,8 +362,8 @@ button:focus-visible,.menu-tile:focus-visible{outline:2px solid var(--gold);outl
         <span class="sg-dot-anim" style="width:11px;height:11px;background:#f59e0b;bottom:22px;left:16%;animation-delay:.8s"></span>
         <span class="sg-dot-anim" style="width:9px;height:9px;background:#8b5cf6;bottom:20px;right:16%;animation-delay:1.1s"></span>
         <div class="sg-showcase"><span class="sg-mini-orb mo1"></span><span class="sg-mini-orb mo2"></span><span class="ico-box p-purple sg-gamepad-hero"><i class="fas fa-gamepad"></i></span><span class="sg-mini-orb mo3"></span><span class="sg-mini-orb mo4"></span></div>
-        <h3 class="sg-title">Bubble Shooter Quest</h3>
-        <div class="sg-sub"><span>Match Orbs &amp; Win</span><span class="sg-lvl-pill" id="home-sg-lvl">Level 1</span></div>
+        <h3 class="sg-title">Gem Match Quest</h3>
+        <div class="sg-sub"><span>Match Gems &amp; Win</span><span class="sg-lvl-pill" id="home-sg-lvl">Level 1</span></div>
         <div class="sg-btn-wrap"><button class="u-btn ub-play" onclick="goView('levels')"><i class="fas fa-play"></i> Start Game</button></div>
         <svg class="sg-wave-bot" viewBox="0 0 400 36" preserveAspectRatio="none"><path d="M0,18 C95,2 195,34 295,12 C345,2 375,18 400,12 L400,36 L0,36 Z" fill="rgba(16,185,129,.28)"/><path d="M0,24 C110,12 220,38 330,20 C365,14 385,22 400,20 L400,36 L0,36 Z" fill="rgba(5,150,105,.24)"/></svg>
       </div>
@@ -412,9 +412,10 @@ button:focus-visible,.menu-tile:focus-visible{outline:2px solid var(--gold);outl
     </div>
 
     <div id="view-game" class="view-section">
-      <div class="game-top-bar"><button type="button" class="g-icon-btn" onclick="exitGameToLevels()"><i class="fas fa-chevron-left"></i></button><div class="g-hud-pills"><div class="g-hpill"><span>Level</span><b id="hud-level">1</b></div><div class="g-hpill"><span>Score</span><b id="hud-score" style="color:#6ee7b7;">0</b></div><div class="g-hpill"><span>Shots</span><b id="hud-shots" style="color:#fb923c;">25</b></div><div class="g-hpill"><span>Left</span><b id="hud-left" style="color:#38bdf8;">0</b></div></div><button type="button" class="g-icon-btn" onclick="openSettingsModal()"><i class="fas fa-volume-high" id="game-snd-ico"></i></button></div>
-      <div class="game-canvas-stage"><canvas id="bubble-canvas"></canvas></div>
-      <div class="game-bot-bar"><div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#e2e8f0;">Next: <span id="next-orb-ui" class="next-orb-preview"></span></div><div style="display:flex;gap:6px;"><button type="button" class="swap-btn" id="btn-extra-shots" style="background:linear-gradient(135deg,#10b981,#059669);" onclick="buyExtraShotsWithAd()"><i class="fas fa-tv"></i> +5 Shots</button><button type="button" class="swap-btn" onclick="swapShooterOrb()"><i class="fas fa-rotate"></i> Swap</button><button type="button" class="swap-btn" style="background:linear-gradient(135deg,#f59e0b,#ef4444);" onclick="restartCurrentLevel()"><i class="fas fa-redo"></i></button></div></div>
+      <div class="game-top-bar"><button type="button" class="g-icon-btn" onclick="exitGameToLevels()"><i class="fas fa-chevron-left"></i></button><div class="g-hud-pills"><div class="g-hpill"><span>Level</span><b id="hud-level">1</b></div><div class="g-hpill"><span>Score</span><b id="hud-score" style="color:#6ee7b7;">0</b></div><div class="g-hpill"><span>Moves</span><b id="hud-shots" style="color:#fb923c;">25</b></div><div class="g-hpill"><span>Goal</span><b id="hud-left" style="color:#38bdf8;">0</b></div></div><button type="button" class="g-icon-btn" onclick="openSettingsModal()"><i class="fas fa-volume-high" id="game-snd-ico"></i></button></div>
+      <div class="game-canvas-stage"><div id="gem-board"></div></div>
+      <div class="game-bot-bar"><button type="button" class="swap-btn" id="btn-extra-shots" onclick="buyExtraShotsWithAd()"><i class="fas fa-tv"></i> +5 Moves</button><button type="button" class="swap-btn" onclick="restartCurrentLevel()" aria-label="Restart"><i class="fas fa-redo"></i> Restart</button></div>
+    </div>
     </div>
 
     <div id="view-history" class="view-section">
@@ -449,7 +450,7 @@ button:focus-visible,.menu-tile:focus-visible{outline:2px solid var(--gold);outl
     <div id="view-policy" class="view-section">
       <div class="sub-header"><button type="button" class="back-btn" onclick="goView('home')"><i class="fas fa-chevron-left"></i></button><h2 class="sub-title">Policy &amp; Support</h2></div>
       <div class="u-card pol-card" onclick="openPolicyModal()"><span class="ico-box p-blue" style="width:56px;height:56px;border-radius:18px;font-size:23px;"><i class="fas fa-shield-halved"></i></span><div class="pol-mid"><h3>Privacy Policy</h3><p id="policy-preview-txt">Welcome! We display optional and interstitial ads via AdsGram to fund rewards. Only your Telegram ID, name, and game progress are stored securely.</p></div><span class="mt-arrow"><i class="fas fa-chevron-right"></i></span></div>
-      <div class="u-card"><div class="comm-top"><span class="ico-box p-indigo" style="width:46px;height:46px;border-radius:14px;font-size:19px;"><i class="fas fa-scale-balanced"></i></span><h3>Mini App Rules</h3></div><div id="app-rules-list"><div class="rule-item"><span class="rule-num">1</span><span>Use only one genuine Telegram account per user. Multiple accounts or bots are strictly prohibited.</span></div><div class="rule-item"><span class="rule-num">2</span><span>Play Bubble Shooter levels fairly and watch optional AdsGram ads for extra shots or 2x bonuses.</span></div><div class="rule-item"><span class="rule-num">3</span><span>Verify your account details before submitting a withdrawal request.</span></div></div></div>
+      <div class="u-card"><div class="comm-top"><span class="ico-box p-indigo" style="width:46px;height:46px;border-radius:14px;font-size:19px;"><i class="fas fa-scale-balanced"></i></span><h3>Mini App Rules</h3></div><div id="app-rules-list"><div class="rule-item"><span class="rule-num">1</span><span>Use only one genuine Telegram account per user. Multiple accounts or bots are strictly prohibited.</span></div><div class="rule-item"><span class="rule-num">2</span><span>Play Gem Match levels fairly and watch optional AdsGram ads for extra shots or 2x bonuses.</span></div><div class="rule-item"><span class="rule-num">3</span><span>Verify your account details before submitting a withdrawal request.</span></div></div></div>
       <div class="u-card"><div class="comm-top"><span class="ico-box p-teal" style="width:46px;height:46px;border-radius:14px;font-size:19px;"><i class="fas fa-users"></i></span><h3>Community &amp; Payout Proof</h3></div><div onclick="openPaymentProof()" class="comm-row"><span class="comm-row-l"><span class="ico-box p-sky" style="width:36px;height:36px;border-radius:50%;"><i class="fab fa-telegram-plane"></i></span> Payment Proof Channel</span><span class="mt-arrow"><i class="fas fa-chevron-right"></i></span></div><a id="comm-yt-link" href="#" target="_blank" class="comm-row"><span class="comm-row-l"><span class="ico-box p-red" style="width:36px;height:36px;border-radius:11px;"><i class="fab fa-youtube"></i></span> YouTube Channel</span><span class="mt-arrow"><i class="fas fa-chevron-right"></i></span></a><a id="comm-sup-link" href="#" target="_blank" class="comm-row"><span class="comm-row-l"><span class="ico-box p-green" style="width:36px;height:36px;border-radius:11px;"><i class="fas fa-headset"></i></span> Admin Support</span><span class="mt-arrow"><i class="fas fa-chevron-right"></i></span></a></div>
     </div>
   </div>
@@ -809,7 +810,7 @@ async function finishGame(won){
     $('gr-desc').innerText=msg;$('gr-next-btn').innerHTML=gLvl<(appSettings.gameLevels||30)?'<i class="fas fa-forward"></i> Next Level':'<i class="fas fa-redo"></i> Replay';
   }else{
     SoundFX.lose();hapticN('error');$('gr-ico').className='ico-box p-red gate-ico';$('gr-ico').innerHTML='<i class="fas fa-bomb"></i>';
-    $('gr-title').innerText='Out of Shots!';$('gr-stars').innerText='☆ ☆ ☆';$('gr-desc').innerText=`Score: ${gScore} — Try again to clear Level ${gLvl}!`;
+    $('gr-title').innerText='Out of Moves!';$('gr-stars').innerText='☆ ☆ ☆';$('gr-desc').innerText=`Score: ${gScore} — Try again to clear Level ${gLvl}!`;
     $('gr-double-btn').style.display='none';$('gr-next-btn').innerHTML='<i class="fas fa-redo"></i> Retry Level';
   }
   setTimeout(()=>{$('game-result-modal').style.display='flex';},240);
@@ -959,6 +960,59 @@ function bindUserAndDataListeners(){
   }catch(e){
     showWelcomeScreen(true);
   }
+})();
+</script>
+<style>
+#gem-board{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:min(100%,420px,66dvh);padding:8px;border-radius:20px;background:rgba(7,13,36,.88);border:1px solid rgba(241,220,167,.4);touch-action:none}
+.gm{aspect-ratio:1;border:0;padding:0;border-radius:10px;background:rgba(255,255,255,.06);cursor:pointer}
+.gm i{display:block;width:76%;height:76%;margin:12%;pointer-events:none;background:linear-gradient(145deg,#fff 0,var(--c) 40%,var(--d));clip-path:var(--s);transition:transform .18s,opacity .18s}
+.gm.sel{box-shadow:0 0 0 2px #f1dca7}.gm.pop i{transform:scale(.2);opacity:0}
+</style>
+<script>
+(()=>{
+const N=7,G=[['#ff5d73','#8f1030','polygon(50% 0,100% 50%,50% 100%,0 50%)'],['#4da3ff','#123a91','circle(50%)'],['#35d69b','#05604a','polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)'],['#ffc94a','#9a5b00','polygon(50% 0,100% 90%,0 90%)'],['#b77bff','#4b1d91','polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)'],['#ff9350','#933300','polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)']];
+let b=[],sel=null,busy=false,run=0,goal=0,colors=5,down=null;
+const board=$('gem-board'),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=()=>Math.floor(Math.random()*colors);
+const swap=(x,y)=>{[b[x],b[y]]=[b[y],b[x]];};
+function matches(){const m=new Set();for(let i=0;i<N;i++)for(const [at] of [[j=>i*N+j],[j=>j*N+i]]){let k=0;for(let j=1;j<=N;j++){if(j<N&&b[at(j)]===b[at(k)])continue;if(j-k>=3)for(let t=k;t<j;t++)m.add(at(t));k=j;}}return m;}
+const near=(x,y)=>Math.abs((x/N|0)-(y/N|0))+Math.abs(x%N-y%N)===1;
+function hasMove(){for(let i=0;i<N*N;i++)for(const j of [i+1,i+N]){if(j<N*N&&near(i,j)){swap(i,j);const ok=matches().size;swap(i,j);if(ok)return true;}}return false;}
+function fill(){do{b=Array.from({length:N*N},rnd);}while(matches().size||!hasMove());}
+function draw(){board.innerHTML=b.map((v,i)=>`<button type="button" class="gm${sel===i?' sel':''}" data-i="${i}" aria-label="gem ${v+1}, row ${(i/N|0)+1}, column ${i%N+1}"><i style="--c:${G[v][0]};--d:${G[v][1]};--s:${G[v][2]}"></i></button>`).join('');}
+function hud(){$('hud-level').innerText=gLvl;$('hud-score').innerText=gScore;$('hud-shots').innerText=gShots;$('hud-left').innerText=Math.max(0,goal-gScore);}
+async function move(x,y){
+ if(busy||gEnded||!near(x,y))return;const id=run;busy=true;sel=null;swap(x,y);draw();
+ let m=matches();
+ if(!m.size){await wait(180);if(id!==run)return;swap(x,y);draw();busy=false;return;}
+ gShots--;let chain=1;
+ while(m.size){
+  gScore+=m.size*10*chain;SoundFX.click();haptic('light');hud();
+  m.forEach(i=>board.children[i].classList.add('pop'));await wait(200);if(id!==run)return;
+  for(let c=0;c<N;c++){const keep=[];for(let r=N-1;r>=0;r--)if(!m.has(r*N+c))keep.push(b[r*N+c]);for(let r=N-1,k=0;r>=0;r--,k++)b[r*N+c]=k<keep.length?keep[k]:rnd();}
+  draw();await wait(160);if(id!==run)return;m=matches();chain++;
+ }
+ if(gScore>=goal){finishGame(true);return;}
+ if(gShots<=0){finishGame(false);return;}
+ if(!hasMove()){fill();draw();showToast('Board shuffled','info');}
+ busy=false;
+}
+board.addEventListener('pointerdown',e=>{const t=e.target.closest('.gm');down=t?{i:+t.dataset.i,x:e.clientX,y:e.clientY}:null;});
+board.addEventListener('pointerup',e=>{if(!down||busy||gEnded)return;const d=down,dx=e.clientX-d.x,dy=e.clientY-d.y;down=null;
+ if(Math.max(Math.abs(dx),Math.abs(dy))>18){const h=Math.abs(dx)>Math.abs(dy),j=d.i+(h?Math.sign(dx):Math.sign(dy)*N);if(j>=0&&j<N*N)move(d.i,j);return;}
+ if(sel!==null&&near(sel,d.i))move(sel,d.i);else{sel=d.i;draw();}});
+window.startGameLevel=function(lvl){
+ run++;busy=false;sel=null;gLvl=lvl;colors=lvl<10?5:6;goal=500+lvl*35;gMaxShots=Math.max(18,25-Math.floor(lvl/5));gShots=gMaxShots;gScore=0;gEnded=false;gFired=null;extraShotsUsedThisLvl=false;
+ const x=$('btn-extra-shots');x.disabled=false;x.innerHTML='<i class="fas fa-tv"></i> +5 Moves';
+ $('game-result-modal').style.display='none';goView('game');stopGameLoop();fill();draw();hud();
+};
+window.buyExtraShotsWithAd=async function(){
+ if(gEnded||busy)return;if(extraShotsUsedThisLvl)return showToast('Already used in this level!','warning');
+ if(!appSettings.adsgramBlockId&&!IS_PREVIEW)return showToast('Adsgram Block ID not set in Admin Panel.','warning');
+ const x=$('btn-extra-shots'),id=run;x.disabled=true;busy=true;const ok=await triggerAd('rewarded');if(id!==run)return;busy=false;
+ if(!ok){x.disabled=false;return showToast('Ad not completed.','warning');}
+ extraShotsUsedThisLvl=true;gShots+=5;x.innerHTML='<i class="fas fa-check"></i> Used';hud();showToast('+5 Extra Moves Added!','success');
+};
+const exit=window.exitGameToLevels;window.exitGameToLevels=function(){run++;busy=false;exit();};
 })();
 </script>
 </body>
