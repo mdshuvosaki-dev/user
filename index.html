@@ -988,16 +988,24 @@ const P=[523,587,659,784,880,1047,1175,1319,1568];
 const sSwap=()=>{tone(280,.11,0,'sine',.14,560);tone(560,.09,.05,'triangle',.07,840);},sBad=()=>{tone(220,.13,0,'triangle',.14,150);tone(165,.18,.11,'triangle',.14,100);},sPop=(c,n)=>{const i=Math.min(c-1,5);tone(900,.07,0,'triangle',.1,180);bell(P[i],.02);bell(P[i+2],.08,.1);if(n>3)bell(P[i+3],.14,.09);if(c>2)[0,1,2,3].forEach(k=>tone(2100+k*330,.12,.18+k*.04,'sine',.035));};
 SoundFX.win=()=>{[523,659,784,1047].forEach((f,i)=>bell(f,i*.11,.14,.5));[1047,1319,1568].forEach(f=>bell(f,.52,.08,.9));};
 SoundFX.lose=()=>{[392,330,262,196].forEach((f,i)=>tone(f,.35,i*.16,'triangle',.13,f*.94));};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const anim=(el,kf,o)=>{if(!still&&el&&el.animate)el.animate(kf,o);};
+const gem=i=>board.children[i]&&board.children[i].firstElementChild;
+function slide(x,y){const a=board.children[x].getBoundingClientRect(),c=board.children[y].getBoundingClientRect(),dx=c.left-a.left,dy=c.top-a.top;[[x,dx,dy],[y,-dx,-dy]].forEach(([i,h,v])=>anim(gem(i),[{transform:`translate(${h}px,${v}px)`},{transform:'none'}],{duration:170,easing:'ease-out'}));}
+function drop(dist){const h=board.children[0].offsetHeight+3;dist.forEach((n,i)=>{if(n)anim(gem(i),[{transform:`translateY(${-n*h}px)`},{transform:'translateY(0)',offset:.75},{transform:'translateY(-7%) scaleY(1.04)',offset:.87},{transform:'none'}],{duration:260+n*35,easing:'ease-in',delay:(i%N)*12,fill:'backwards'});});}
+function fly(x,y,cls,txt,kf,ms){if(still)return;const e=document.createElement('span');e.className=cls;e.textContent=txt;e.style.left=x+'px';e.style.top=y+'px';document.body.appendChild(e);e.animate(kf,{duration:ms,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'}).onfinish=()=>e.remove();}
+function burst(i){const t=board.children[i],r=t.getBoundingClientRect(),col=G[b[i]][0];for(let k=0;k<6;k++){const a=Math.PI*2*k/6+Math.random(),d=28+Math.random()*30;fly(r.left+r.width/2,r.top+r.height/2,'fx-spark','',[{transform:'scale(1.4)',opacity:1,background:col},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(0)`,opacity:.2,background:col}],480);}}
+function cheer(chain,pts){const r=board.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;fly(x,y,'fx-text',(chain>1?['Sweet!','Great!','Amazing!','Legendary!'][Math.min(chain-2,3)]+' ':'')+'+'+pts,[{transform:'translate(-50%,0) scale(.5)',opacity:0},{transform:'translate(-50%,-20px) scale(1.15)',opacity:1,offset:.3},{transform:'translate(-50%,-70px) scale(1)',opacity:0}],750);}
 async function move(x,y){
- if(busy||gEnded||!near(x,y))return;const id=run;busy=true;sel=null;swap(x,y);draw();sSwap();
+ if(busy||gEnded||!near(x,y))return;const id=run;busy=true;sel=null;swap(x,y);draw();slide(x,y);sSwap();
  let m=matches();
- if(!m.size){await wait(180);if(id!==run)return;swap(x,y);draw();sBad();busy=false;return;}
+ if(!m.size){await wait(180);if(id!==run)return;swap(x,y);draw();slide(x,y);sBad();busy=false;return;}
  gShots--;let chain=1;
  while(m.size){
   gScore+=m.size*10*chain;sPop(chain,m.size);haptic('light');hud();
-  m.forEach(i=>board.children[i].classList.add('pop'));await wait(200);if(id!==run)return;
-  for(let c=0;c<N;c++){const keep=[];for(let r=N-1;r>=0;r--)if(!m.has(r*N+c))keep.push(b[r*N+c]);for(let r=N-1,k=0;r>=0;r--,k++)b[r*N+c]=k<keep.length?keep[k]:rnd();}
-  draw();await wait(160);if(id!==run)return;m=matches();chain++;
+  m.forEach(i=>{board.children[i].classList.add('pop');burst(i);});cheer(chain,m.size*10*chain);await wait(200);if(id!==run)return;
+  const dist=Array(N*N).fill(0);for(let c=0;c<N;c++){const keep=[],from=[];for(let r=N-1;r>=0;r--)if(!m.has(r*N+c)){keep.push(b[r*N+c]);from.push(r);}for(let r=N-1,k=0;r>=0;r--,k++)b[r*N+c]=k<keep.length?keep[k]:rnd();dist[r*N+c]=k<keep.length?r-from[k]:N-keep.length;}
+  draw();drop(dist);await wait(420);if(id!==run)return;m=matches();chain++;
  }
  if(gScore>=goal){finishGame(true);return;}
  if(gShots<=0){finishGame(false);return;}
@@ -1011,7 +1019,7 @@ board.addEventListener('pointerup',e=>{if(!down||busy||gEnded)return;const d=dow
 window.startGameLevel=function(lvl){
  run++;busy=false;sel=null;gLvl=lvl;colors=lvl<10?5:6;goal=500+lvl*35;gMaxShots=Math.max(18,25-Math.floor(lvl/5));gShots=gMaxShots;gScore=0;gEnded=false;gFired=null;extraShotsUsedThisLvl=false;
  const x=$('btn-extra-shots');x.disabled=false;x.innerHTML='<i class="fas fa-tv"></i> +5 Moves';
- $('game-result-modal').style.display='none';goView('game');stopGameLoop();fill();draw();hud();
+ $('game-result-modal').style.display='none';goView('game');stopGameLoop();fill();draw();hud();drop(Array.from({length:N*N},(_,i)=>(i/N|0)+2));
 };
 window.buyExtraShotsWithAd=async function(){
  if(gEnded||busy)return;if(extraShotsUsedThisLvl)return showToast('Already used in this level!','warning');
@@ -1035,6 +1043,17 @@ const exit=window.exitGameToLevels;window.exitGameToLevels=function(){run++;busy
 .gm i{width:84%;height:84%;margin:8%;filter:drop-shadow(0 4px 3px rgba(0,0,0,.55))}
 .gm.sel{box-shadow:0 0 0 2px #f1dca7,0 0 14px #f1dca7}.gm.sel i{transform:scale(1.12)}
 #view-game .game-bot-bar .swap-btn{background:linear-gradient(160deg,#fbeec6,#d9b56a 55%,#b88f43)!important;color:#1a1405;border:1px solid #fff6;box-shadow:0 8px 18px -8px rgba(217,181,106,.7)}
+</style>
+<style>
+.fx-spark{position:fixed;width:8px;height:8px;margin:-4px;border-radius:50%;pointer-events:none;z-index:99970;box-shadow:0 0 8px #fff}
+.fx-text{position:fixed;white-space:nowrap;pointer-events:none;z-index:99971;font:800 26px 'Sora',sans-serif;color:#ffe9ae;text-shadow:0 2px 0 #7a4f00,0 0 18px #ffc94a}
+.gm{position:relative}
+.gm::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.3) 50%,transparent 60%) 150% 0/300% 100% no-repeat;animation:shine 4.5s ease-in-out infinite}
+.gm:nth-child(3n)::after{animation-delay:.5s}.gm:nth-child(3n+1)::after{animation-delay:1s}
+@keyframes shine{0%,70%{background-position:150% 0}100%{background-position:-50% 0}}
+.gm.sel i{animation:beat .6s ease-in-out infinite alternate}
+@keyframes beat{to{transform:scale(1.24) rotate(6deg)}}
+#view-game .game-canvas-stage{background:radial-gradient(ellipse at 50% 50%,rgba(120,110,255,.22),transparent 65%)}
 </style>
 </body>
 </html>
