@@ -980,13 +980,16 @@ function hasMove(){for(let i=0;i<N*N;i++)for(const j of [i+1,i+N]){if(j<N*N&&nea
 function fill(){do{b=Array.from({length:N*N},rnd);}while(matches().size||!hasMove());}
 function draw(){board.innerHTML=b.map((v,i)=>`<button type="button" class="gm${sel===i?' sel':''}" data-i="${i}" aria-label="gem ${v+1}, row ${(i/N|0)+1}, column ${i%N+1}"><i style="--c:${G[v][0]};--d:${G[v][1]};--s:${G[v][2]}"></i></button>`).join('');}
 function hud(){$('hud-level').innerText=gLvl;$('hud-score').innerText=gScore;$('hud-shots').innerText=gShots;$('hud-left').innerText=Math.max(0,goal-gScore);}
+let ac=null;
+function tone(f,d,delay=0,type='sine',vol=.14,to=null){if(!SoundFX.isSfx())return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);}catch(e){}}
+const sSwap=()=>tone(320,.12,0,'triangle',.12,520),sBad=()=>tone(200,.18,0,'square',.05,110),sPop=(c,n)=>{const f=440*Math.pow(1.19,Math.min(c,6)-1);[1,1.26,1.5].slice(0,n>3?3:2).forEach((k,i)=>tone(f*k,.16,i*.05));};
 async function move(x,y){
- if(busy||gEnded||!near(x,y))return;const id=run;busy=true;sel=null;swap(x,y);draw();
+ if(busy||gEnded||!near(x,y))return;const id=run;busy=true;sel=null;swap(x,y);draw();sSwap();
  let m=matches();
- if(!m.size){await wait(180);if(id!==run)return;swap(x,y);draw();busy=false;return;}
+ if(!m.size){await wait(180);if(id!==run)return;swap(x,y);draw();sBad();busy=false;return;}
  gShots--;let chain=1;
  while(m.size){
-  gScore+=m.size*10*chain;SoundFX.click();haptic('light');hud();
+  gScore+=m.size*10*chain;sPop(chain,m.size);haptic('light');hud();
   m.forEach(i=>board.children[i].classList.add('pop'));await wait(200);if(id!==run)return;
   for(let c=0;c<N;c++){const keep=[];for(let r=N-1;r>=0;r--)if(!m.has(r*N+c))keep.push(b[r*N+c]);for(let r=N-1,k=0;r>=0;r--,k++)b[r*N+c]=k<keep.length?keep[k]:rnd();}
   draw();await wait(160);if(id!==run)return;m=matches();chain++;
@@ -999,7 +1002,7 @@ async function move(x,y){
 board.addEventListener('pointerdown',e=>{const t=e.target.closest('.gm');down=t?{i:+t.dataset.i,x:e.clientX,y:e.clientY}:null;});
 board.addEventListener('pointerup',e=>{if(!down||busy||gEnded)return;const d=down,dx=e.clientX-d.x,dy=e.clientY-d.y;down=null;
  if(Math.max(Math.abs(dx),Math.abs(dy))>18){const h=Math.abs(dx)>Math.abs(dy),j=d.i+(h?Math.sign(dx):Math.sign(dy)*N);if(j>=0&&j<N*N)move(d.i,j);return;}
- if(sel!==null&&near(sel,d.i))move(sel,d.i);else{sel=d.i;draw();}});
+ if(sel!==null&&near(sel,d.i))move(sel,d.i);else{sel=d.i;draw();tone(660,.07);}});
 window.startGameLevel=function(lvl){
  run++;busy=false;sel=null;gLvl=lvl;colors=lvl<10?5:6;goal=500+lvl*35;gMaxShots=Math.max(18,25-Math.floor(lvl/5));gShots=gMaxShots;gScore=0;gEnded=false;gFired=null;extraShotsUsedThisLvl=false;
  const x=$('btn-extra-shots');x.disabled=false;x.innerHTML='<i class="fas fa-tv"></i> +5 Moves';
