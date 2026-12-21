@@ -480,7 +480,7 @@ let isAdBusy=false,lastIntAdTime=0,extraShotsUsedThisLvl=false,userListenersBoun
 const adControllers={};
 
 let user={id:"",username:"",name:IS_PREVIEW?"Tree":"Player",photoUrl:"",balance:0,lastWithdrawTime:0,clearedLevels:{},doubledLevels:{},unlockedLevel:1,banned:false};
-let appSettings={unit:"Points",adsgramBlockId:"",adsgramIntBlockId:"",botUrl:"",gameReward:15,gameLevels:30,minWithdraw:1000,withdrawNotice:"",supportUrl:"",paymentProofUrl:"",tgChannelUrl:"",botChannel:"",ytChannelUrl:"",privacyPolicy:"We display optional and interstitial advertisements via AdsGram to fund rewards. We only store your Telegram ID, name, and game progress to deliver payouts securely.",appRules:"",maintenanceMode:false,maintenanceMsg:"",forceJoinEnabled:false,forceJoinChannel:"",forceJoinChannels:{},forceJoinText:"",modGame:true,modHistory:true,modLeaderboard:true,modWallet:true,modPolicy:true};
+let appSettings={unit:"Points",adsgramBlockId:"",adsgramIntBlockId:"",botUrl:"https://t.me/Gem_Match_Quest_bot",gameReward:15,gameLevels:30,minWithdraw:1000,withdrawNotice:"",supportUrl:"https://t.me/Gem_Match_Quest_bot",paymentProofUrl:"https://t.me/pay_channel27",tgChannelUrl:"https://t.me/Gem_Match_Quest_bot",botChannel:"https://t.me/Gem_Match_Quest_bot",ytChannelUrl:"https://t.me/Gem_Match_Quest_bot",privacyPolicy:"We display optional and interstitial advertisements via AdsGram to fund rewards. We only store your Telegram ID, name, and game progress to deliver payouts securely.",appRules:"",maintenanceMode:false,maintenanceMsg:"",forceJoinEnabled:false,forceJoinChannel:"",forceJoinChannels:{},forceJoinText:"",modGame:true,modHistory:true,modLeaderboard:true,modWallet:true,modPolicy:true};
 
 const tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
 if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#eef4ff');tg.setBackgroundColor('#eef4ff');}catch(e){}if(tg.BackButton)tg.BackButton.onClick(()=>{if(currentTab==='game')exitGameToLevels();else if(currentTab!=='home')goView('home');});}
@@ -655,11 +655,11 @@ function applySettings(snap){
   appSettings.maintenanceMode=Boolean(d.maintenanceMode);appSettings.maintenanceMsg=d.maintenanceMsg||"We are upgrading our system. Please check back shortly!";appSettings.forceJoinEnabled=Boolean(d.forceJoinEnabled);appSettings.forceJoinChannel=d.forceJoinChannel||"";appSettings.forceJoinChannels=d.forceJoinChannels||{};appSettings.forceJoinText=d.forceJoinText||"Please join all required Telegram channels below to unlock and use this app.";
   appSettings.withdrawNotice=d.withdrawNotice||"";appSettings.privacyPolicy=d.privacyPolicy||"We display optional and interstitial advertisements via AdsGram to fund rewards. We only store your Telegram ID, name, and game progress to deliver payouts securely.";
   appSettings.appRules=d.appRules||"";
-  appSettings.paymentProofUrl=(d.paymentProofUrl||"").trim();
-  appSettings.tgChannelUrl=(d.tgChannelUrl||"").trim();
-  appSettings.botChannel=(d.botChannel||"").trim();
-  appSettings.ytChannelUrl=(d.ytChannelUrl||"").trim();
-  appSettings.supportUrl=(d.supportUrl||"").trim();
+  appSettings.paymentProofUrl=(d.paymentProofUrl||"https://t.me/pay_channel27").trim();
+  appSettings.tgChannelUrl=(d.tgChannelUrl||"https://t.me/Gem_Match_Quest_bot").trim();
+  appSettings.botChannel=(d.botChannel||"https://t.me/Gem_Match_Quest_bot").trim();
+  appSettings.ytChannelUrl=(d.ytChannelUrl||"https://t.me/Gem_Match_Quest_bot").trim();
+  appSettings.supportUrl=(d.supportUrl||"https://t.me/Gem_Match_Quest_bot").trim();
   appSettings.modGame=d.modGame!==false;appSettings.modHistory=d.modHistory!==false;appSettings.modLeaderboard=d.modLeaderboard!==false;appSettings.modWallet=d.modWallet!==false;appSettings.modPolicy=d.modPolicy!==false;
 
   const supUrl=(appSettings.supportUrl&&appSettings.supportUrl.trim())?appSettings.supportUrl.trim():(appSettings.botUrl||"#");
