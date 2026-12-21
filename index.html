@@ -980,9 +980,14 @@ function hasMove(){for(let i=0;i<N*N;i++)for(const j of [i+1,i+N]){if(j<N*N&&nea
 function fill(){do{b=Array.from({length:N*N},rnd);}while(matches().size||!hasMove());}
 function draw(){board.innerHTML=b.map((v,i)=>`<button type="button" class="gm${sel===i?' sel':''}" data-i="${i}" aria-label="gem ${v+1}, row ${(i/N|0)+1}, column ${i%N+1}"><i style="--c:${G[v][0]};--d:${G[v][1]};--s:${G[v][2]}"></i></button>`).join('');}
 function hud(){$('hud-level').innerText=gLvl;$('hud-score').innerText=gScore;$('hud-shots').innerText=gShots;$('hud-left').innerText=Math.max(0,goal-gScore);}
-let ac=null;
-function tone(f,d,delay=0,type='sine',vol=.14,to=null){if(!SoundFX.isSfx())return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);}catch(e){}}
-const sSwap=()=>tone(320,.12,0,'triangle',.12,520),sBad=()=>tone(200,.18,0,'square',.05,110),sPop=(c,n)=>{const f=440*Math.pow(1.19,Math.min(c,6)-1);[1,1.26,1.5].slice(0,n>3?3:2).forEach((k,i)=>tone(f*k,.16,i*.05));};
+let ac=null,bus=null;
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();bus=ac.createDynamicsCompressor();bus.connect(ac.destination);const d=ac.createDelay(),fb=ac.createGain(),wet=ac.createGain();d.delayTime.value=.11;fb.gain.value=.25;wet.gain.value=.22;bus.input=ac.createGain();bus.input.connect(bus);bus.input.connect(d);d.connect(fb);fb.connect(d);d.connect(wet);wet.connect(bus);}if(ac.state==='suspended')ac.resume();return ac;}
+function tone(f,d,delay=0,type='sine',vol=.14,to=null){if(!SoundFX.isSfx())return;try{const c=audio(),t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(bus.input);o.start(t);o.stop(t+d+.02);}catch(e){}}
+const bell=(f,delay=0,vol=.13,d=.45)=>{tone(f,d,delay,'sine',vol);tone(f*2,d*.6,delay,'sine',vol*.35);tone(f*3.01,d*.3,delay,'sine',vol*.15);};
+const P=[523,587,659,784,880,1047,1175,1319,1568];
+const sSwap=()=>{tone(280,.11,0,'sine',.14,560);tone(560,.09,.05,'triangle',.07,840);},sBad=()=>{tone(220,.13,0,'triangle',.14,150);tone(165,.18,.11,'triangle',.14,100);},sPop=(c,n)=>{const i=Math.min(c-1,5);tone(900,.07,0,'triangle',.1,180);bell(P[i],.02);bell(P[i+2],.08,.1);if(n>3)bell(P[i+3],.14,.09);if(c>2)[0,1,2,3].forEach(k=>tone(2100+k*330,.12,.18+k*.04,'sine',.035));};
+SoundFX.win=()=>{[523,659,784,1047].forEach((f,i)=>bell(f,i*.11,.14,.5));[1047,1319,1568].forEach(f=>bell(f,.52,.08,.9));};
+SoundFX.lose=()=>{[392,330,262,196].forEach((f,i)=>tone(f,.35,i*.16,'triangle',.13,f*.94));};
 async function move(x,y){
  if(busy||gEnded||!near(x,y))return;const id=run;busy=true;sel=null;swap(x,y);draw();sSwap();
  let m=matches();
