@@ -1081,5 +1081,14 @@ new MutationObserver(up).observe(sc,{childList:true,characterData:true,subtree:t
 document.getElementById('goal-card').insertAdjacentHTML('afterbegin','<div id="goal-gems">'+[0,1,2,3,4,5].map(g).join('')+'</div>');
 const h=document.querySelector('.sg-showcase');if(h){h.insertAdjacentHTML('afterbegin',g(0)+g(1));h.insertAdjacentHTML('beforeend',g(2)+g(4));}})();
 </script>
+<script>
+(()=>{let done=false;
+function speak(){const sp=window.speechSynthesis;if(!sp)return;const bn=sp.getVoices().find(v=>v.lang.toLowerCase().startsWith('bn'));
+const u=new SpeechSynthesisUtterance(bn?'গেম ম্যাচ কোয়েস্টে আপনাকে স্বাগতম':'Welcome to Gem Match Quest');u.lang=bn?bn.lang:'en-US';if(bn)u.voice=bn;sp.cancel();sp.speak(u);}
+function welcome(){if(done||!SoundFX.isSfx())return;done=true;document.removeEventListener('click',welcome,true);
+const a=new Audio('welcome.mp3');a.play().catch(speak);}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+document.addEventListener('click',welcome,true);})();
+</script>
 </body>
 </html>
