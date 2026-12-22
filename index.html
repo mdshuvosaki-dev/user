@@ -18,11 +18,16 @@ game: "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<m
     };
     const state = async () => {
         const [a, v] = await Promise.all([read('active_app'), read('app_version')]);
-        return { app: a || 'video', ver: v || 0 };
+        return { app: a || 'auto', ver: v || 0 };
     };
     let now = null;
     try { now = await state(); } catch (e) {}
-    const app = now ? now.app : 'video';
+    /* ইনবক্সের ভিডিও লিংক (startapp=video_… বা ?video=…) হলে ভিডিও, নাহলে গেম */
+    let raw = location.search + '&' + location.hash;
+    try { raw = decodeURIComponent(raw); } catch (e) {}
+    const fromVideoLink = /(?:tgWebAppStartParam|start_param)=video_|[?&]video=/.test(raw);
+    const mode = now ? now.app : 'auto';
+    const app = mode === 'video' ? 'video' : mode === 'game' ? 'game' : (fromVideoLink ? 'video' : 'game');
     document.open();
     document.write(APPS[app] || APPS.video);
     document.close();
@@ -31,7 +36,7 @@ game: "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<m
         if (document.hidden || document.querySelector('#loadingOverlay.show')) return;
         try {
             const next = await state();
-            if (!now) { now = { app: app, ver: next.ver }; }
+            if (!now) { now = { app: next.app, ver: next.ver }; }
             if (next.app !== now.app || next.ver !== now.ver) location.reload();
         } catch (e) {}
     }, 5000);
