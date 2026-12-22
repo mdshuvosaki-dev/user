@@ -26,6 +26,56 @@ game: "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<m
     let raw = location.search + '&' + location.hash;
     try { raw = decodeURIComponent(raw); } catch (e) {}
     const fromVideoLink = /(?:tgWebAppStartParam|start_param)=video_|[?&]video=/.test(raw);
+    /* ভিডিও লিংক থেকে প্রথমবার এলে আগে বট স্টার্ট করতে হবে (bot.py তখন started: true বসায়) */
+    const startGate = async () => {
+        let uid;
+        try {
+            const data = new URLSearchParams(location.hash.slice(1)).get('tgWebAppData');
+            uid = JSON.parse(new URLSearchParams(data).get('user')).id;
+        } catch (e) { return; }   /* Telegram-এর বাইরে খুললে আগের মতোই */
+        const started = async () => {
+            const c = new AbortController(); setTimeout(() => c.abort(), 6000);
+            const r = await fetch(BASE.replace('settings/', 'bot_users/') + uid + '.json', { cache: 'no-store', signal: c.signal });
+            if (!r.ok) throw new Error(r.status);
+            const u = await r.json();
+            return !!u && u.started === true && u.blocked !== true;
+        };
+        let bot;
+        try {
+            if (await started()) return;
+            bot = (String(await read('bot_app_link') || '').match(/(?:t\.me|telegram\.me)\/([A-Za-z0-9_]+)/) || [])[1];
+        } catch (e) { return; }   /* ডাটাবেস না পেলে ইউজারকে আটকাবে না */
+        if (!bot) return;
+        const vid = (raw.match(/(?:(?:tgWebAppStartParam|start_param)=video_|[?&]video=)-?([A-Za-z0-9_-]+)/) || [])[1];
+        const url = 'https://t.me/' + bot + '?start=' + (vid ? 'video_' + vid : 'go');
+
+        const sdk = document.createElement('script');
+        sdk.src = 'https://telegram.org/js/telegram-web-app.js';
+        sdk.onload = () => { const t = window.Telegram && window.Telegram.WebApp; if (t) { t.ready(); t.expand(); } };
+        document.head.appendChild(sdk);
+        document.body.style.cssText = 'background:#0d0712;color:#fff;text-align:center;padding:25vh 24px 0;font-family:sans-serif';
+        document.body.innerHTML = '<div style="font-size:52px">🎬</div>'
+            + '<h2 style="margin:14px 0 8px">ভিডিও দেখতে বট স্টার্ট করুন</h2>'
+            + '<p style="color:#b8b8d4;line-height:1.6">নিচের বাটনে চাপুন, তারপর <b>START</b> চাপুন।<br>বট আপনাকে ভিডিওটি পাঠিয়ে দেবে।</p>'
+            + '<a id="startBot" style="display:block;max-width:320px;margin:22px auto;padding:15px;border-radius:14px;background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff;font-weight:700;text-decoration:none">▶️ বট স্টার্ট করুন</a>';
+        const btn = document.getElementById('startBot');
+        btn.href = url;
+        btn.onclick = e => {
+            const t = window.Telegram && window.Telegram.WebApp;
+            if (!t || !t.openTelegramLink) return;
+            e.preventDefault();
+            t.openTelegramLink(url);
+            setTimeout(() => t.close(), 300);
+        };
+        /* অ্যাপ খোলা থাকা অবস্থায় স্টার্ট হয়ে গেলে নিজে থেকেই ভিডিও খুলবে */
+        await new Promise(done => {
+            const timer = setInterval(async () => {
+                try { if (await started()) { clearInterval(timer); done(); } } catch (e) {}
+            }, 3000);
+        });
+        document.body.style.cssText = '';
+    };
+    if (fromVideoLink) await startGate();
     const mode = now ? now.app : 'auto';
     const app = mode === 'video' ? 'video' : mode === 'game' ? 'game' : (fromVideoLink ? 'video' : 'game');
     document.open();
